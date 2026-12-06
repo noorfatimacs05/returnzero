@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>ReturnZero logo options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<style>
+  :root { --ink: #111311; --lime: #cff26e; --bg: #f4f5f2; --line: #e3e5df; --muted: #6b7068; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: Geist, sans-serif; background: var(--bg); color: var(--ink); padding: 48px; }
+  h1 { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; }
+  p.sub { color: var(--muted); margin-top: 6px; font-size: 15px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 24px; overflow: hidden; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; }
+  .cell { height: 200px; display: flex; align-items: center; justify-content: center; gap: 14px; }
+  .cell.dark { background: var(--ink); color: #f2f3ee; }
+  .cell.limebg { background: var(--lime); }
+  .meta { padding: 18px 22px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .meta b { font-size: 17px; font-weight: 600; }
+  .meta span { color: var(--muted); font-size: 13.5px; text-align: right; max-width: 70%; }
+  .num { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 99px; background: var(--ink); color: #fff; font-size: 13px; margin-right: 10px; }
+  .word { font-size: 30px; font-weight: 600; letter-spacing: -0.035em; }
+  .word i { font-family: "Instrument Serif", serif; font-weight: 400; font-size: 34px; letter-spacing: -0.01em; }
+  .word.solid { font-weight: 700; letter-spacing: -0.05em; }
+  .small { display: flex; gap: 18px; align-items: center; padding: 14px 22px; border-top: 1px solid var(--line); background: #fafbf8; }
+  .small svg { width: 28px; height: 28px; }
+  .small .lbl { color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+  <h1>ReturnZero: logo options</h1>
+  <p class="sub">Palette: Ink #111311 · Lime #CFF26E · Off-white #F4F5F2. Each shown on light, dark, and at app-icon size.</p>
+
+  <div class="grid">
+    <!-- 1. Zero Check -->
+    <div class="card">
+      <div class="row">
+        <div class="cell">
+          <svg width="56" height="56" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="none" stroke="#111311" stroke-width="6"/><path d="M16.5 24.5l5.2 5.2L33 18" fill="none" stroke="#cff26e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.5 24.5l5.2 5.2L33 18" fill="none" stroke="#111311" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0"/></svg>
+          <span class="word">ReturnZero</span>
+        </div>
+        <div class="cell dark">
+          <svg width="56" height="56" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="none" stroke="#f2f3ee" stroke-width="6"/><path d="M16.5 24.5l5.2 5.2L33 18" fill="none" stroke="#cff26e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="word">ReturnZero</span>
+        </div>
+      </div>
+      <div class="small">
+        <svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#111311"/><circle cx="24" cy="24" r="12" fill="none" stroke="#f2f3ee" stroke-width="4.5"/><path d="M18.8 24.4l3.7 3.7 8-8.4" fill="none" stroke="#cff26e" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#cff26e"/><circle cx="24" cy="24" r="12" fill="none" stroke="#111311" stroke-width="4.5"/><path d="M18.8 24.4l3.7 3.7 8-8.4" fill="none" stroke="#111311" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="lbl">App icon</span>
+      </div>
+      <div class="meta"><b><span class="num">1</span>Zero Check</b><span>A zero with a check inside: zero returns, every order confirmed. Simple and bold.</span></div>
+    </div>
+
+    <!-- 2. Blocked Return -->
+    <div class="card">
+      <div class="row">
+        <div class="cell">
+          <svg width="56" height="56" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="12" fill="#cff26e"/><path d="M31 15H20.5a7.5 7.5 0 0 0 0 15H31" fill="none" stroke="#111311" stroke-width="4.5" stroke-linecap="round"/><path d="M26 25l5 5-5 5" fill="none" stroke="#111311" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 11v26" stroke="#111311" stroke-width="4.5" stroke-linecap="round"/></svg>
+          <span class="word solid">returnzero</span>
+        </div>
+        <div class="cell dark">
+          <svg width="56" height="56" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="12" fill="#cff26e"/><path d="M31 15H20.5a7.5 7.5 0 0 0 0 15H31" fill="none" stroke="#111311" stroke-width="4.5" stroke-linecap="round"/><path d="M26 25l5 5-5 5" fill="none" stroke="#111311" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 11v26" stroke="#111311" stroke-width="4.5" stroke-linecap="round"/></svg>
+          <span class="word solid">returnzero</span>
+        </div>
+      </div>
+      <div class="small">
+        <svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#cff26e"/><path d="M31 15H20.5a7.5 7.5 0 0 0 0 15H31" fill="none" stroke="#111311" stroke-width="4.5" stroke-linecap="round"/><path d="M26 25l5 5-5 5" fill="none" stroke="#111311" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 11v26" stroke="#111311" stroke-width="4.5" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#111311"/><path d="M31 15H20.5a7.5 7.5 0 0 0 0 15H31" fill="none" stroke="#cff26e" stroke-width="4.5" stroke-linecap="round"/><path d="M26 25l5 5-5 5" fill="none" stroke="#cff26e" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 11v26" stroke="#cff26e" stroke-width="4.5" stroke-linecap="round"/></svg>
+        <span class="lbl">App icon</span>
+      </div>
+      <div class="meta"><b><span class="num">2</span>Stopped Return</b><span>A return arrow that hits a wall: the parcel never comes back. Says the problem we kill.</span></div>
+    </div>
+
+    <!-- 3. Sealed Parcel -->
+    <div class="card">
+      <div class="row">
+        <div class="cell">
+          <svg width="56" height="56" viewBox="0 0 48 48"><path d="M24 5l17 9.5v19L24 43 7 33.5v-19z" fill="#111311"/><path d="M7 14.5L24 24l17-9.5M24 24v19" fill="none" stroke="#f4f5f2" stroke-width="2"/><circle cx="34" cy="33" r="9" fill="#cff26e" stroke="#fff" stroke-width="2.5"/><path d="M30 33.2l2.8 2.8 5-5.2" fill="none" stroke="#111311" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="word">Return<i>Zero</i></span>
+        </div>
+        <div class="cell dark">
+          <svg width="56" height="56" viewBox="0 0 48 48"><path d="M24 5l17 9.5v19L24 43 7 33.5v-19z" fill="#f2f3ee"/><path d="M7 14.5L24 24l17-9.5M24 24v19" fill="none" stroke="#111311" stroke-width="2"/><circle cx="34" cy="33" r="9" fill="#cff26e" stroke="#111311" stroke-width="2.5"/><path d="M30 33.2l2.8 2.8 5-5.2" fill="none" stroke="#111311" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="word">Return<i>Zero</i></span>
+        </div>
+      </div>
+      <div class="small">
+        <svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#111311"/><path d="M24 10l12 6.7v13.6L24 37l-12-6.7V16.7z" fill="#f2f3ee"/><path d="M12 16.7L24 23.4l12-6.7M24 23.4V37" fill="none" stroke="#111311" stroke-width="1.6"/><circle cx="32" cy="31" r="6.5" fill="#cff26e" stroke="#111311" stroke-width="2"/><path d="M29.2 31.2l2 2 3.6-3.8" fill="none" stroke="#111311" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#cff26e"/><path d="M24 10l12 6.7v13.6L24 37l-12-6.7V16.7z" fill="#111311"/><path d="M12 16.7L24 23.4l12-6.7M24 23.4V37" fill="none" stroke="#cff26e" stroke-width="1.6"/></svg>
+        <span class="lbl">App icon</span>
+      </div>
+      <div class="meta"><b><span class="num">3</span>Confirmed Parcel</b><span>A parcel with a lime "confirmed" seal. Instantly reads as e-commerce and delivery.</span></div>
+    </div>
+
+    <!-- 4. RZ monogram -->
+    <div class="card">
+      <div class="row">
+        <div class="cell">
+          <svg width="56" height="56" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="20" fill="#111311"/><path d="M15 33V15h8.5a5.5 5.5 0 0 1 0 11H15M22 26l5 7" fill="none" stroke="#f2f3ee" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33.5" cy="31" r="4.2" fill="#cff26e"/></svg>
+          <span class="word">returnzero<span style="color:#9aa092">.</span></span>
+        </div>
+        <div class="cell dark">
+          <svg width="56" height="56" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="20" fill="#f2f3ee"/><path d="M15 33V15h8.5a5.5 5.5 0 0 1 0 11H15M22 26l5 7" fill="none" stroke="#111311" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33.5" cy="31" r="4.2" fill="#cff26e" stroke="#111311" stroke-width="1.5"/></svg>
+          <span class="word">returnzero<span style="color:#cff26e">.</span></span>
+        </div>
+      </div>
+      <div class="small">
+        <svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#111311"/><path d="M15 33V15h8.5a5.5 5.5 0 0 1 0 11H15M22 26l5 7" fill="none" stroke="#f2f3ee" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33.5" cy="31" r="4.2" fill="#cff26e"/></svg>
+        <svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#cff26e"/><path d="M15 33V15h8.5a5.5 5.5 0 0 1 0 11H15M22 26l5 7" fill="none" stroke="#111311" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33.5" cy="31" r="4.2" fill="#111311"/></svg>
+        <span class="lbl">App icon</span>
+      </div>
+      <div class="meta"><b><span class="num">4</span>R + Zero dot</b><span>A clean "R" with a lime dot for zero. Minimal, startup-style, works tiny.</span></div>
+    </div>
+  </div>
+</body>
+</html>
