@@ -2,7 +2,6 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getOrigin } from "@/lib/origin";
-import { supabaseFetch } from "@/lib/supabase/fetch";
 
 export type FormState = { error?: string; fields?: Record<string, string>; ok?: string; checkEmail?: string };
 
@@ -16,7 +15,7 @@ function friendly(message: string) {
   if (m.includes("sending") && m.includes("email")) return "We couldn't send the email right now. Please try again in a minute.";
   if (m.includes("already registered") || m.includes("already exists")) return "An account with this email already exists. Log in instead.";
   if (m.includes("email address") && m.includes("invalid")) return "That email address can't receive mail. Please use a real email.";
-  if (m.includes("not authorized")) return "We can't send email to this address yet. Please try another email or continue with Google.";
+  if (m.includes("not authorized")) return "We can't send email to this address yet. Please try another email.";
   return message;
 }
 
@@ -139,31 +138,6 @@ export async function resetPassword(_: FormState, fd: FormData): Promise<FormSta
   const { error } = await supabase.auth.updateUser({ password });
   if (error) return { error: friendly(error.message) };
   redirect("/app?reset=1");
-}
-
-async function googleEnabled() {
-  try {
-    const r = await supabaseFetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/auth/v1/settings`, {
-      headers: { apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY! },
-    });
-    const s = (await r.json()) as { external?: { google?: boolean } };
-    return Boolean(s.external?.google);
-  } catch {
-    return true; // can't tell; let Supabase decide
-  }
-}
-
-export async function signInWithGoogle(fd: FormData): Promise<void> {
-  const next = String(fd.get("next") || "/app");
-  // Without this check a disabled provider shows the user a raw JSON error page.
-  if (!(await googleEnabled())) redirect("/login?notice=google-off");
-  const supabase = await createClient();
-  const { data, error } = await supabase.auth.signInWithOAuth({
-    provider: "google",
-    options: { redirectTo: `${await getOrigin()}/auth/callback?next=${encodeURIComponent(next.startsWith("/app") ? next : "/app")}` },
-  });
-  if (error || !data.url) redirect("/login?notice=google-error");
-  redirect(data.url);
 }
 
 export async function logout() {

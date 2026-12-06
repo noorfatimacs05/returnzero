@@ -1,10 +1,9 @@
 "use client";
 import { useActionState, useState } from "react";
-import { useFormStatus } from "react-dom";
 import Link from "next/link";
 import { Eye, EyeSlash, CircleNotch, EnvelopeSimple, CheckCircle } from "@phosphor-icons/react";
 import {
-  login, signup, forgotPassword, resetPassword, resendVerification, signInWithGoogle, type FormState,
+  login, signup, forgotPassword, resetPassword, resendVerification, type FormState,
 } from "@/app/actions/auth";
 import { btn, input, Field } from "./ui";
 
@@ -38,49 +37,9 @@ function OkBox({ children }: { children?: React.ReactNode }) {
   return <p role="status" className="rounded-xl bg-ok-soft px-3 py-2 text-sm text-ok">{children}</p>;
 }
 
-function GoogleMark() {
-  return (
-    <svg viewBox="0 0 24 24" className="size-[18px]" aria-hidden>
-      <path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.67-.22-2.45H12v4.64h6.45a5.52 5.52 0 0 1-2.39 3.62v3h3.87c2.26-2.09 3.57-5.16 3.57-8.81z" />
-      <path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.94-2.91l-3.87-3c-1.08.72-2.45 1.15-4.07 1.15-3.13 0-5.78-2.11-6.73-4.95H1.27v3.1A12 12 0 0 0 12 24z" />
-      <path fill="#FBBC05" d="M5.27 14.29A7.2 7.2 0 0 1 4.9 12c0-.8.14-1.57.37-2.29v-3.1H1.27A12 12 0 0 0 0 12c0 1.94.46 3.77 1.27 5.39l4-3.1z" />
-      <path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.59 1.8l3.43-3.43A11.94 11.94 0 0 0 12 0 12 12 0 0 0 1.27 6.61l4 3.1C6.22 6.88 8.87 4.77 12 4.77z" />
-    </svg>
-  );
-}
-
-function GoogleSubmit({ label }: { label: string }) {
-  const { pending } = useFormStatus();
-  return (
-    <button disabled={pending} className={btn.ghost + " h-11 w-full gap-2.5"}>
-      {pending ? <CircleNotch size={16} className="animate-spin" /> : <GoogleMark />}
-      {label}
-    </button>
-  );
-}
-
-function GoogleButton({ next, label = "Continue with Google" }: { next?: string; label?: string }) {
-  return (
-    <form action={signInWithGoogle}>
-      <input type="hidden" name="next" value={next || "/app"} />
-      <GoogleSubmit label={label} />
-    </form>
-  );
-}
-
-function Divider() {
-  return (
-    <div className="flex items-center gap-3 py-1 text-xs text-faint">
-      <span className="h-px flex-1 bg-line" />or<span className="h-px flex-1 bg-line" />
-    </div>
-  );
-}
-
 const NOTICES: Record<string, { tone: "ok" | "bad"; text: string }> = {
   verified: { tone: "ok", text: "Your email is verified. Log in to continue." },
   "link-expired": { tone: "bad", text: "That link has expired or was already used. Ask for a new one." },
-  "google-off": { tone: "bad", text: "Google sign-in isn't switched on for this site yet. Use your email for now." },
-  "google-error": { tone: "bad", text: "We couldn't start Google sign-in. Please try again." },
 };
 
 export function LoginForm({ next, notice }: { next?: string; notice?: string }) {
@@ -107,8 +66,6 @@ export function LoginForm({ next, notice }: { next?: string; notice?: string }) 
         <ErrorBox>{state.error}</ErrorBox>
         <Submit pending={pending}>Log in</Submit>
       </form>
-      <Divider />
-      <GoogleButton next={next} />
       {state.fields?.unverified && (
         <form action={resendAction} className="space-y-2">
           <input type="hidden" name="email" value={state.fields.email} />
@@ -161,8 +118,6 @@ export function SignupForm() {
         <ErrorBox>{state.error}</ErrorBox>
         <Submit pending={pending}>Continue</Submit>
       </form>
-      <Divider />
-      <GoogleButton next="/app/onboarding" label="Sign up with Google" />
       <p className="pt-2 text-center text-sm text-muted">Already have an account? <Link href="/login" className="font-medium text-ink underline underline-offset-4">Log in</Link></p>
     </div>
   );
